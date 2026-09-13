@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG Simulator — Learn Retrieval Augmented Generation</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f5f7fb;
+        color: #172033;
+    }
+
+    header {
+        background: linear-gradient(135deg, #101828, #243b63);
+        color: white;
+        padding: 28px 6%;
+    }
+
+    header h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+    }
+
+    header p {
+        margin: 0;
+        color: #cbd5e1;
+        max-width: 850px;
+        line-height: 1.6;
+    }
+
+    .container {
+        width: 88%;
+        max-width: 1400px;
+        margin: 30px auto 60px;
+    }
+
+    .concept-box {
+        background: white;
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 25px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, .05);
+    }
+
+    .concept-box h2 {
+        margin-top: 0;
+        font-size: 20px;
+    }
+
+    .flow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+    }
+
+    .flow-step {
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #eef2ff;
+        color: #3730a3;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .arrow {
+        color: #94a3b8;
+        font-weight: bold;
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .control-card {
+        background: white;
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+    }
+
+    label {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    select,
+    input,
+    textarea {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 11px 12px;
+        font: inherit;
+        background: white;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 110px;
+    }
+
+    .btn {
+        border: 0;
+        border-radius: 11px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .primary {
+        background: #4f46e5;
+        color: white;
+    }
+
+    .secondary {
+        background: #eef2ff;
+        color: #3730a3;
+    }
+
+    .pipeline {
+        display: grid;
+        gap: 18px;
+    }
+
+    .stage {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+    }
+
+    .stage-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 17px 20px;
+        border-bottom: 1px solid #edf0f4;
+    }
+
+    .stage-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .number {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #4f46e5;
+        color: white;
+        font-weight: 900;
+    }
+
+    .stage-header h3 {
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .stage-header span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .stage-body {
+        padding: 20px;
+    }
+
+    .documents {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+
+    .document {
+        border: 1px solid #e5e7eb;
+        border-radius: 13px;
+        padding: 15px;
+        background: #fafafa;
+    }
+
+    .document strong {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .document p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #475569;
+        margin: 0;
+    }
+
+    .chunks {
+        display: grid;
+        gap: 10px;
+    }
+
+    .chunk {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #6366f1;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .chunk-id {
+        color: #6366f1;
+        font-weight: 900;
+        margin-right: 8px;
+    }
+
+    .vector {
+        font-family: monospace;
+        color: #475569;
+        font-size: 12px;
+        background: #f8fafc;
+        padding: 10px;
+        border-radius: 8px;
+        overflow-x: auto;
+    }
+
+    .query-box {
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        font-weight: 700;
+    }
+
+    .retrieval-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .retrieval-table th,
+    .retrieval-table td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .retrieval-table th {
+        background: #f8fafc;
+        color: #475569;
+    }
+
+    .score {
+        font-weight: 900;
+    }
+
+    .high {
+        color: #15803d;
+    }
+
+    .medium {
+        color: #ca8a04;
+    }
+
+    .low {
+        color: #dc2626;
+    }
+
+    .prompt {
+        background: #111827;
+        color: #e5e7eb;
+        padding: 18px;
+        border-radius: 12px;
+        font-family: monospace;
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 12px;
+    }
+
+    .answer {
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        border: 1px solid #c7d2fe;
+        border-radius: 15px;
+        padding: 20px;
+        line-height: 1.7;
+    }
+
+    .answer h4 {
+        margin-top: 0;
+        color: #3730a3;
+    }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .metric {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+    }
+
+    .metric strong {
+        display: block;
+        font-size: 22px;
+        color: #4f46e5;
+    }
+
+    .metric span {
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    .tip {
+        margin-top: 15px;
+        padding: 13px;
+        border-radius: 10px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #854d0e;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @media(max-width: 900px) {
+        .controls,
+        .documents,
+        .metrics {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 RAG Simulator</h1>
+    <p>
+        An interactive simulation of Retrieval-Augmented Generation.
+        Follow the complete journey from documents to chunks, embeddings,
+        vector search, retrieval, prompt construction and final answer.
+    </p>
+</header>
+
+<div class="container">
+
+    <div class="concept-box">
+        <h2>First: The Complete RAG Mental Model</h2>
+
+        <div class="flow">
+            <div class="flow-step">Documents</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">Chunking</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">Embeddings</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">Vector DB</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">User Query</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">Retrieval</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">Prompt</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">LLM</div>
+            <div class="arrow">→</div>
+            <div class="flow-step">Answer</div>
+        </div>
+    </div>
+
+    <div class="controls">
+
+        <div class="control-card">
+            <label for="chunkSize">Chunk Size</label>
+
+            <select id="chunkSize">
+                <option value="small">Small — precise chunks</option>
+                <option value="medium" selected>Medium — balanced</option>
+                <option value="large">Large — more context</option>
+            </select>
+        </div>
+
+        <div class="control-card">
+            <label for="topK">Top-K Retrieved Chunks</label>
+
+            <select id="topK">
+                <option value="1">Top 1</option>
+                <option value="2">Top 2</option>
+                <option value="3" selected>Top 3</option>
+                <option value="4">Top 4</option>
+            </select>
+        </div>
+
+        <div class="control-card">
+            <label for="promptStyle">Prompt Strategy</label>
+
+            <select id="promptStyle">
+                <option value="grounded" selected>Grounded — use context only</option>
+                <option value="normal">Normal — answer naturally</option>
+                <option value="strict">Strict — cite retrieved chunks</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- STAGE 1 -->
+
+    <div class="pipeline">
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">1</div>
+                    <div>
+                        <h3>Input Data</h3>
+                        <span>Knowledge available to the RAG system</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <div class="documents">
+
+                    <div class="document">
+                        <strong>📄 Zomato Delivery Policy</strong>
+                        <p>
+                            Zomato delivery estimates depend on restaurant
+                            preparation time, delivery partner availability,
+                            traffic and distance.
+                        </p>
+                    </div>
+
+                    <div class="document">
+                        <strong>📄 Late Delivery Policy</strong>
+                        <p>
+                            If an order arrives significantly later than the
+                            estimated delivery window, users may be eligible
+                            for compensation depending on the circumstances.
+                        </p>
+                    </div>
+
+                    <div class="document">
+                        <strong>📄 Customer Support Guide</strong>
+                        <p>
+                            Customers can contact support through the order
+                            help section when an order is delayed or there is
+                            an issue with the delivery.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="tip">
+                    💡 <strong>PM insight:</strong>
+                    RAG can only answer well if the underlying knowledge is
+                    accurate, current and relevant.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 2 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">2</div>
+                    <div>
+                        <h3>Chunking</h3>
+                        <span>Break large documents into searchable pieces</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+                <div id="chunks" class="chunks"></div>
+
+                <div class="tip">
+                    💡 Smaller chunks can improve retrieval precision,
+                    while larger chunks preserve more context.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- STAGE 3 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">3</div>
+                    <div>
+                        <h3>Embedding</h3>
+                        <span>Convert text into numerical vectors</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <p>
+                    Each chunk is represented as a vector in a
+                    <strong>semantic space</strong>.
+                </p>
+
+                <div id="embeddings"></div>
+
+                <div class="tip">
+                    💡 In a real system, an embedding model such as
+                    OpenAI text-embedding models converts text into
+                    high-dimensional vectors. This simulator uses
+                    simplified vectors so you can understand the concept.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 4 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">4</div>
+                    <div>
+                        <h3>Vector Database</h3>
+                        <span>Store embeddings for fast similarity search</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <p>
+                    Imagine the following simplified vector database:
+                </p>
+
+                <div id="vectorDB"></div>
+
+                <div class="tip">
+                    💡 Examples of real vector databases include Pinecone,
+                    Weaviate, Milvus, pgvector and others.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 5 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">5</div>
+                    <div>
+                        <h3>User Query</h3>
+                        <span>The question asked by the user</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <textarea id="userQuery">What should I do if my Zomato order is significantly delayed?</textarea>
+
+                <button class="btn primary" style="margin-top:12px;" onclick="runRAG()">
+                    ▶ Run RAG
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 6 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">6</div>
+                    <div>
+                        <h3>Query Embedding</h3>
+                        <span>Convert the user's question into a vector</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <div class="query-box" id="queryDisplay"></div>
+
+                <br>
+
+                <div class="vector" id="queryVector"></div>
+
+                <div class="tip">
+                    The same embedding process is applied to the user's
+                    query so it can be compared with document embeddings.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 7 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">7</div>
+                    <div>
+                        <h3>Similarity Search & Retrieval</h3>
+                        <span>Find the most relevant chunks</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <table class="retrieval-table">
+
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Chunk</th>
+                            <th>Similarity Score</th>
+                            <th>Retrieved?</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="retrievalTable"></tbody>
+
+                </table>
+
+                <div class="tip">
+                    💡 This is one of the most important RAG steps.
+                    Poor retrieval = poor context = poor answer,
+                    even if the LLM itself is excellent.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 8 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">8</div>
+                    <div>
+                        <h3>Prompt Construction</h3>
+                        <span>Combine query + retrieved context</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <div class="prompt" id="prompt"></div>
+
+                <div class="tip">
+                    💡 Prompt quality matters because the LLM needs clear
+                    instructions about how it should use the retrieved context.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 9 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">9</div>
+                    <div>
+                        <h3>LLM Response</h3>
+                        <span>Generate an answer using retrieved context</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <div class="answer" id="answer">
+
+                    <h4>🤖 Simulated LLM Answer</h4>
+
+                    <p>
+                        Run the RAG pipeline to generate an answer.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STAGE 10 -->
+
+        <section class="stage">
+            <div class="stage-header">
+                <div class="stage-title">
+                    <div class="number">10</div>
+                    <div>
+                        <h3>RAG Evaluation</h3>
+                        <span>Measure whether the system actually worked</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-body">
+
+                <div class="metrics">
+
+                    <div class="metric">
+                        <strong id="retrievalMetric">—</strong>
+                        <span>Retrieval relevance</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong id="contextMetric">—</strong>
+                        <span>Context coverage</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong id="groundingMetric">—</strong>
+                        <span>Grounding</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong id="overallMetric">—</strong>
+                        <span>Overall RAG quality</span>
+                    </div>
+
+                </div>
+
+                <div class="tip">
+                    💡 A production RAG system should be evaluated on
+                    retrieval quality, answer correctness, grounding,
+                    latency and cost—not just whether the LLM gives a
+                    fluent response.
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const chunksData = {
+
+    small: [
+
+        {
+            id: "C1",
+            text: "Zomato delivery estimates depend on restaurant preparation time."
+        },
+
+        {
+            id: "C2",
+            text: "Delivery estimates also depend on delivery partner availability."
+        },
+
+        {
+            id: "C3",
+            text: "Traffic and distance can affect the estimated delivery time."
+        },
+
+        {
+            id: "C4",
+            text: "Orders significantly later than the estimated delivery window may qualify for compensation."
+        },
+
+        {
+            id: "C5",
+            text: "Customers can contact support through the order help section."
+        }
+
+    ],
+
+    medium: [
+
+        {
+            id: "C1",
+            text: "Zomato delivery estimates depend on restaurant preparation time, delivery partner availability, traffic and distance."
+        },
+
+        {
+            id: "C2",
+            text: "If an order arrives significantly later than the estimated delivery window, users may be eligible for compensation depending on the circumstances."
+        },
+
+        {
+            id: "C3",
+            text: "Customers can contact support through the order help section when an order is delayed or there is an issue with the delivery."
+        }
+
+    ],
+
+    large: [
+
+        {
+            id: "C1",
+            text: "Zomato delivery estimates depend on restaurant preparation time, delivery partner availability, traffic and distance. If an order arrives significantly later than the estimated delivery window, users may be eligible for compensation depending on the circumstances."
+        },
+
+        {
+            id: "C2",
+            text: "Customers can contact support through the order help section when an order is delayed or there is an issue with the delivery."
+        }
+
+    ]
+
+};
+
+
+let currentChunks = [];
+let queryScores = [];
+
+
+function simpleEmbedding(text) {
+
+    const t = text.toLowerCase();
+
+    return [
+
+        Number((t.match(/delivery/g) || []).length) + 0.1,
+
+        Number((t.match(/delay|later|late/g) || []).length) + 0.2,
+
+        Number((t.match(/support|help/g) || []).length) + 0.3,
+
+        Number((t.match(/compensation/g) || []).length) + 0.4,
+
+        Number((t.match(/restaurant|traffic|distance/g) || []).length) + 0.5
+
+    ];
+
+}
+
+
+function cosineSimilarity(a, b) {
+
+    let dot = 0;
+    let normA = 0;
+    let normB = 0;
+
+    for (let i = 0; i < a.length; i++) {
+
+        dot += a[i] * b[i];
+
+        normA += a[i] * a[i];
+
+        normB += b[i] * b[i];
+
+    }
+
+    return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+
+}
+
+
+function renderChunks() {
+
+    const size = document.getElementById("chunkSize").value;
+
+    currentChunks = chunksData[size];
+
+    const container = document.getElementById("chunks");
+
+    container.innerHTML = currentChunks.map(chunk => `
+
+        <div class="chunk">
+
+            <span class="chunk-id">${chunk.id}</span>
+
+            ${chunk.text}
+
+        </div>
+
+    `).join("");
+
+}
+
+
+function renderEmbeddings() {
+
+    const container = document.getElementById("embeddings");
+
+    container.innerHTML = currentChunks.map(chunk => {
+
+        const vector = simpleEmbedding(chunk.text);
+
+        return `
+
+            <div style="margin-bottom:12px">
+
+                <strong>${chunk.id}</strong>
+
+                <div class="vector">
+
+                    [${vector.map(v => v.toFixed(2)).join(", ")}]
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+
+function renderVectorDB() {
+
+    const container = document.getElementById("vectorDB");
+
+    container.innerHTML = currentChunks.map(chunk => {
+
+        const vector = simpleEmbedding(chunk.text);
+
+        return `
+
+            <div class="vector" style="margin-bottom:8px">
+
+                <strong>${chunk.id}</strong>
+
+                → [${vector.map(v => v.toFixed(2)).join(", ")}]
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+
+function runRAG() {
+
+    renderChunks();
+
+    renderEmbeddings();
+
+    renderVectorDB();
+
+    const query = document.getElementById("userQuery").value;
+
+    document.getElementById("queryDisplay").innerText = query;
+
+    const queryVector = simpleEmbedding(query);
+
+    document.getElementById("queryVector").innerText =
+
+        "Query Vector → [" +
+
+        queryVector.map(v => v.toFixed(2)).join(", ") +
+
+        "]";
+
+
+    queryScores = currentChunks.map(chunk => {
+
+        return {
+
+            ...chunk,
+
+            vector: simpleEmbedding(chunk.text),
+
+            score: cosineSimilarity(
+
+                queryVector,
+
+                simpleEmbedding(chunk.text)
+
+            )
+
+        };
+
+    });
+
+
+    queryScores.sort((a,b) => b.score - a.score);
+
+
+    const topK = Number(document.getElementById("topK").value);
+
+    const retrieved = queryScores.slice(0, topK);
+
+
+    document.getElementById("retrievalTable").innerHTML =
+
+        queryScores.map((chunk, index) => {
+
+            const selected = index < topK;
+
+            let scoreClass = "low";
+
+            if(chunk.score >= .9) scoreClass = "high";
+
+            else if(chunk.score >= .7) scoreClass = "medium";
+
+            return `
+
+                <tr>
+
+                    <td>#${index + 1}</td>
+
+                    <td><strong>${chunk.id}</strong><br>${chunk.text}</td>
+
+                    <td class="score ${scoreClass}">
+
+                        ${chunk.score.toFixed(3)}
+
+                    </td>
+
+                    <td>
+
+                        ${selected ? "✅ Yes" : "❌ No"}
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+
+    const style = document.getElementById("promptStyle").value;
+
+    let instruction = "";
+
+    if(style === "grounded") {
+
+        instruction =
+
+            "Answer the user's question using ONLY the retrieved context. If the answer is not present, say you do not have enough information.";
+
+    }
+
+    else if(style === "strict") {
+
+        instruction =
+
+            "Answer using the retrieved context and mention which retrieved chunks support the answer.";
+
+    }
+
+    else {
+
+        instruction =
+
+            "Answer the user's question naturally using the context provided.";
+
+    }
+
+
+    const context = retrieved.map(
+
+        c => `[${c.id}] ${c.text}`
+
+    ).join("\n");
+
+
+    const prompt =
+
+`SYSTEM INSTRUCTION:
+
+${instruction}
+
+
+RETRIEVED CONTEXT:
+
+${context}
+
+
+USER QUESTION:
+
+${query}
+
+
+TASK:
+
+Generate the best possible answer.`;
+
+
+    document.getElementById("prompt").innerText = prompt;
+
+
+    generateAnswer(query, retrieved, style);
+
+    evaluateRAG(retrieved, topK);
+
+}
+
+
+function generateAnswer(query, retrieved, style) {
+
+    const lower = query.toLowerCase();
+
+    let answer = "";
+
+    if(
+
+        lower.includes("delay") ||
+
+        lower.includes("late")
+
+    ) {
+
+        answer = `If your Zomato order is significantly delayed, you should first check the order status and then use the order help/support section to report the delay. The available policy information also indicates that significantly late orders may be eligible for compensation depending on the circumstances.`;
+
+    }
+
+    else {
+
+        answer =
+
+            "Based on the retrieved information, review the order status and use the available customer-support options if you need assistance.";
+
+    }
+
+
+    if(style === "strict") {
+
+        answer +=
+
+            `\n\nSources used: ${retrieved.map(x => x.id).join(", ")}.`;
+
+    }
+
+
+    document.getElementById("answer").innerHTML = `
+
+        <h4>🤖 Simulated LLM Answer</h4>
+
+        <p>${answer}</p>
+
+    `;
+
+}
+
+
+function evaluateRAG(retrieved, topK) {
+
+    const bestScore = retrieved.length
+
+        ? retrieved[0].score
+
+        : 0;
+
+
+    const avgScore = retrieved.length
+
+        ? retrieved.reduce((sum, x) => sum + x.score, 0) / retrieved.length
+
+        : 0;
+
+
+    const retrieval = Math.round(bestScore * 100);
+
+    const context = Math.round(avgScore * 100);
+
+    const grounding = Math.min(
+
+        98,
+
+        Math.round((bestScore * .7 + avgScore * .3) * 100)
+
+    );
+
+    const overall = Math.round(
+
+        retrieval * .35 +
+
+        context * .25 +
+
+        grounding * .40
+
+    );
+
+
+    document.getElementById("retrievalMetric").innerText =
+
+        retrieval + "%";
+
+    document.getElementById("contextMetric").innerText =
+
+        context + "%";
+
+    document.getElementById("groundingMetric").innerText =
+
+        grounding + "%";
+
+    document.getElementById("overallMetric").innerText =
+
+        overall + "%";
+
+}
+
+
+document.getElementById("chunkSize").addEventListener(
+
+    "change",
+
+    () => {
+
+        renderChunks();
+
+        renderEmbeddings();
+
+        renderVectorDB();
+
+    }
+
+);
+
+
+window.onload = () => {
+
+    renderChunks();
+
+    renderEmbeddings();
+
+    renderVectorDB();
+
+    runRAG();
+
+};
+
+</script>
+
+</body>
+</html>
