@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surajit Sadhu — Product Manager, AI & Intelligent Automation</title>
+<meta name="description" content="Surajit Sadhu is an AI Product Manager with 7+ years in enterprise technology at Ford, building intelligent automation and shipping his own AI products.">
+<meta property="og:title" content="Surajit Sadhu — Product Manager, AI & Intelligent Automation">
+<meta property="og:description" content="7+ years in enterprise tech. 55% faster turnaround, 90%+ manual handling removed. Builder of LLM and RAG products.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><text x='50%' y='54%' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle' dominant-baseline='middle'>SS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfbfd; --bg-2:#f2f2f7; --card:#ffffff; --ink:#0b0b0f; --ink-2:#3a3a44; --muted:#6e6e78;
+    --line:rgba(11,11,15,.08); --line-2:rgba(11,11,15,.14);
+    --accent:#4f46e5; --accent-2:#0ea5e9; --accent-soft:rgba(79,70,229,.08);
+    --green:#10b981;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.04),0 24px 48px rgba(0,0,0,.08);
+    --radius:24px; --maxw:1120px;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --serif:'Instrument Serif',Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  [data-theme="dark"]{
+    --bg:#0b0b0f; --bg-2:#131319; --card:#16161d; --ink:#f5f5f7; --ink-2:#c7c7d1; --muted:#8e8e99;
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+    --accent:#818cf8; --accent-2:#38bdf8; --accent-soft:rgba(129,140,248,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 48px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+  /* ---------- Nav ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;font-size:15px}
+  .logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+  .nav-links a{font-size:14px;color:var(--ink-2);padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+  .nav-links a:hover{background:var(--accent-soft);color:var(--ink)}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+  .icon-btn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s}
+  .icon-btn:hover{transform:scale(1.06);border-color:var(--accent)}
+  .icon-btn svg{width:17px;height:17px}
+  .menu-btn{display:none}
+  .sun{display:none}[data-theme="dark"] .sun{display:block}[data-theme="dark"] .moon{display:none}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer}
+  .btn svg{width:16px;height:16px;transition:transform .2s}
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn-primary:hover svg{transform:translateX(3px)}
+  .btn-ghost{border-color:var(--line-2);background:var(--card)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:160px 0 80px;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-420px;transform:translateX(-50%);background:radial-gradient(circle,var(--accent-soft) 0%,transparent 60%);pointer-events:none;z-index:-1}
+  .grid-bg{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%)}
+  .status{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line-2);font-size:13px;font-weight:500;color:var(--ink-2);box-shadow:var(--shadow)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--green);opacity:.35;animation:pulse 2s infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+  .hero h1{font-size:clamp(44px,7.4vw,92px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:28px 0 24px;max-width:960px}
+  .hero h1 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  .hero .lead{font-size:clamp(17px,2vw,21px);color:var(--ink-2);max-width:660px;line-height:1.55}
+  .hero .lead strong{color:var(--ink);font-weight:600}
+  .hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:28px;margin-top:48px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+  .hero-meta span{display:flex;align-items:center;gap:8px}
+  .hero-meta svg{width:16px;height:16px}
+
+  /* ---------- Metrics ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:72px}
+  .metric{background:var(--card);padding:32px 28px}
+  .metric .num{font-size:clamp(36px,4.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .metric .num sup{font-size:.5em;color:var(--accent);margin-left:2px;vertical-align:top;position:relative;top:.15em}
+  .metric .label{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.4}
+
+  /* ---------- Sections ---------- */
+  section{padding:110px 0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+  .section-title{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.035em;line-height:1.05;font-weight:700;max-width:780px}
+  .section-title em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--muted)}
+  .section-sub{color:var(--ink-2);font-size:18px;max-width:620px;margin-top:18px}
+  .section-head{margin-bottom:56px}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .about-text p{font-size:19px;color:var(--ink-2);margin-bottom:20px;line-height:1.65}
+  .about-text p:first-child{font-size:24px;color:var(--ink);letter-spacing:-.015em;line-height:1.45}
+  .principles{display:grid;gap:12px}
+  .principle{display:flex;gap:16px;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+  .principle:hover{transform:translateX(4px);border-color:var(--line-2)}
+  .p-icon{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .p-icon svg{width:20px;height:20px}
+  .principle h4{font-size:15px;font-weight:600;margin-bottom:2px}
+  .principle p{font-size:14px;color:var(--muted);line-height:1.5}
+
+  /* ---------- Projects (bento) ---------- */
+  .bg-alt{background:var(--bg-2)}
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--line-2)}
+  .span-4{grid-column:span 4}.span-2{grid-column:span 2}.span-3{grid-column:span 3}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .tag.live{background:rgba(16,185,129,.12);color:var(--green)}
+  .tag.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .card h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em;line-height:1.15;margin-bottom:6px}
+  .card .stack{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:22px}
+  .problem{font-size:15px;color:var(--ink);font-weight:500;padding:14px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;margin-bottom:18px;line-height:1.5}
+  .card p.desc{color:var(--ink-2);font-size:15px;line-height:1.65}
+  .card-links{display:flex;gap:10px;margin-top:auto;padding-top:26px;flex-wrap:wrap}
+  .link-pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);transition:background .2s,color .2s,border-color .2s}
+  .link-pill:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .link-pill svg{width:14px;height:14px}
+  .feature-card{background:linear-gradient(160deg,var(--card) 40%,var(--accent-soft))}
+  .mini-ui{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:16px;font-size:13px}
+  .mini-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .mini-row:last-child{border:none}
+  .mini-row span:first-child{color:var(--ink-2)}
+  .mini-row b{white-space:nowrap;margin-left:12px;font-family:var(--mono);font-weight:500;font-size:12px;color:var(--accent)}
+  .bar{height:6px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:68%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .chip-sm{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2)}
+
+  /* ---------- Experience ---------- */
+  .timeline{position:relative;display:grid;gap:24px}
+  .role{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:40px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .role-meta .company{font-weight:700;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .co-logo{width:36px;height:36px;border-radius:10px;background:#1c3f94;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.02em}
+  .role-meta .dates{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+  .role-meta .scope{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .role h3{font-size:26px;letter-spacing:-.025em;line-height:1.2;margin-bottom:24px}
+  .wins{display:grid;gap:18px;list-style:none}
+  .win{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .win-stat{min-width:74px;font-weight:700;font-size:20px;letter-spacing:-.03em;color:var(--accent);line-height:1.3}
+  .win-stat.neutral{color:var(--muted);font-size:13px;font-weight:600;font-family:var(--mono);letter-spacing:0;padding-top:4px}
+  .win h5{font-size:15px;font-weight:600;margin-bottom:3px}
+  .win p{font-size:15px;color:var(--ink-2);line-height:1.6}
+  .win p .ctx{color:var(--muted)}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .skill-card h4{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:-.01em;margin-bottom:20px}
+  .skill-card h4 .p-icon{width:36px;height:36px;border-radius:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:14px;padding:8px 14px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink-2);transition:all .2s;cursor:default}
+  .chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+  /* ---------- Education ---------- */
+  .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .edu{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);transition:transform .25s}
+  .edu:hover{transform:translateY(-4px)}
+  .edu .yr{font-family:var(--mono);font-size:12px;color:var(--accent)}
+  .edu h4{font-size:18px;letter-spacing:-.015em;margin:12px 0 6px;line-height:1.3}
+  .edu p{font-size:14px;color:var(--muted)}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:120px 0}
+  .contact-box{position:relative;text-align:center;padding:88px 32px;border-radius:36px;background:var(--ink);color:var(--bg);overflow:hidden}
+  .contact-box::before{content:"";position:absolute;width:700px;height:700px;left:50%;top:-360px;transform:translateX(-50%);background:radial-gradient(circle,rgba(129,140,248,.35),transparent 60%)}
+  .contact-box>*{position:relative}
+  .contact-box h2{font-size:clamp(38px,6vw,72px);letter-spacing:-.045em;line-height:1.02;font-weight:700}
+  .contact-box h2 em{font-family:var(--serif);font-weight:400;font-style:italic}
+  .contact-box p{opacity:.7;font-size:18px;max-width:560px;margin:20px auto 36px}
+  .contact-box .btn-primary{background:var(--bg);color:var(--ink)}
+  .contact-box .btn-ghost{background:transparent;border-color:color-mix(in srgb,var(--bg) 25%,transparent);color:var(--bg)}
+  .contact-box .btn-ghost:hover{border-color:var(--bg)}
+  .copy-email{font-family:var(--mono);font-size:14px;margin-top:28px;opacity:.6;cursor:pointer;display:inline-flex;gap:8px;align-items:center;background:none;border:none;color:inherit}
+  .copy-email:hover{opacity:1}
+  .copy-email svg{width:14px;height:14px}
+
+  footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px}
+  footer .socials{display:flex;gap:20px}
+  footer a:hover{color:var(--ink)}
+
+  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;z-index:100;box-shadow:var(--shadow-lg)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .span-4,.span-2,.span-3{grid-column:span 6}
+    .role{grid-template-columns:1fr;gap:24px;padding:32px}
+    .edu-grid{grid-template-columns:1fr 1fr}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .nav-links{position:fixed;top:64px;left:12px;right:12px;flex-direction:column;align-items:stretch;padding:12px;background:var(--card);border:1px solid var(--line-2);border-radius:20px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(-8px);pointer-events:none;transition:all .25s}
+    .nav-links.open{opacity:1;transform:none;pointer-events:auto}
+    .nav-links a{display:block;padding:14px 16px;font-size:16px}
+    .menu-btn{display:grid}
+    .nav-cta{display:none}
+    .hero{padding:128px 0 64px}
+    section{padding:80px 0}
+    .skills-grid,.edu-grid{grid-template-columns:1fr}
+    .card{padding:26px}
+    .win{grid-template-columns:1fr;gap:4px}
+    .contact-box{padding:64px 22px;border-radius:28px}
+    .metric{padding:24px 20px}
+    .hero-cta .btn{padding:12px 18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Surajit Sadhu, home"><span class="logo-mark">SS</span>Surajit Sadhu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary nav-cta" style="padding:9px 18px;font-size:14px">Let's talk</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="status reveal"><span class="dot"></span>Open to Product Manager &amp; APM roles</span>
+    <h1 class="reveal d1">I find what's worth building — then I <em style="white-space:nowrap">build it.</em></h1>
+    <p class="lead reveal d2">I'm <strong>Surajit</strong>, a product manager for AI &amp; intelligent automation with <strong>7+ years at Ford Motor Company</strong>. I've owned B2B document-automation platforms for 150+ enterprise client teams, and I ship my own AI products: a live LLM app and a RAG tutor with evals and guardrails.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#work" class="btn btn-primary">See my work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="https://www.linkedin.com/in/surajitsadhu" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/Sura597" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+    <div class="hero-meta reveal d3">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chennai, India</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Software Engineer (APM) @ Ford</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Domain-agnostic, learns fast</span>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="metric"><div class="num"><span data-count="55">55</span><sup>%</sup></div><div class="label">faster service turnaround with AI document processing</div></div>
+      <div class="metric"><div class="num"><span data-count="40">40</span><sup>%</sup></div><div class="label">better SLA adherence across operations</div></div>
+      <div class="metric"><div class="num"><span data-count="90">90</span><sup>%+</sup></div><div class="label">manual document handling removed via RPA</div></div>
+      <div class="metric"><div class="num"><span data-count="150">150</span><sup>+</sup></div><div class="label">enterprise client teams served by my platforms</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow reveal">About</div>
+      <h2 class="section-title reveal">Engineer by training. <em>Product person by instinct.</em></h2>
+      <div class="about-text reveal d1" style="margin-top:32px">
+        <p>The part of building software I love most isn't writing the solution — it's understanding the problem well enough to know what's worth building in the first place.</p>
+        <p>My work sits where users, business and technology meet. I've owned products end to end: discovery conversations, solution design, delivery, launch, production support and the iteration after. I build before I write the spec, and I design for the exception path, the human review step and the rollback — not only the happy path.</p>
+        <p>Now I'm looking for Product Manager / APM roles where I can own the "what" and the "why" — across consumer, fintech, e-commerce, SaaS, mobility or something new entirely.</p>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="principle reveal"><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><h4>User-first thinking</h4><p>I start with the problem and the people facing it, not the technology.</p></div></div>
+      <div class="principle reveal d1"><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><div><h4>Requirements to reality</h4><p>I turn ambiguous business needs into clear, buildable plans.</p></div></div>
+      <div class="principle reveal d2"><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><div><h4>Technical depth</h4><p>I understand feasibility and trade-offs, and how to earn a dev team's trust.</p></div></div>
+      <div class="principle reveal d3"><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h4>Data-driven decisions</h4><p>SQL, Python, Excel and Power BI to measure what's working, and why.</p></div></div>
+      <div class="principle reveal d3"><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><div><h4>Ownership beyond launch</h4><p>I've run solutions in production, so I care about reliability, adoption and iteration.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work" class="bg-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow reveal">Builder's portfolio</div>
+      <h2 class="section-title reveal">Products I've shipped <em>and problems I've cracked.</em></h2>
+      <p class="section-sub reveal d1">Each one starts with a real user pain backed by evidence, and ends with something people can use or test.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Nutri-Track -->
+      <article class="card span-4 feature-card reveal">
+        <div class="card-top">
+          <span class="tag live">Live product</span>
+          <span class="tag">Built solo with Claude</span>
+        </div>
+        <h3>Nutri-Track AI</h3>
+        <div class="stack">LLM · Next.js · Postgres · Vercel</div>
+        <div class="problem">Calorie apps get abandoned within a week because Indian home food is hard to log.</div>
+        <p class="desc">Type a meal in plain English or Hinglish and an LLM returns its calories as structured JSON, tracked against a BMI-based target. Logs persist in Postgres per user, covered by 15 edge-case tests.</p>
+        <div class="mini-ui" aria-hidden="true">
+          <div class="mini-row"><span>"2 roti, dal makhani, thoda chawal"</span><b>612 kcal</b></div>
+          <div class="mini-row"><span>"masala chai with 1 sugar"</span><b>95 kcal</b></div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="https://nutri-track-ai-eight-gilt.vercel.app" target="_blank" rel="noopener">Try it live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="link-pill" href="https://github.com/Sura597" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+      <!-- FinFirst -->
+      <article class="card span-2 reveal d1">
+        <div class="card-top"><span class="tag">RAG · Evals</span></div>
+        <h3>FinFirst — RAG Investing Tutor</h3>
+        <div class="stack">Claude · Gemini embeddings</div>
+        <div class="problem">62% of new investors rely on unverified "finfluencer" tips.</div>
+        <p class="desc">A tutor that answers only from SEBI, AMFI and IRDAI material and cites its sources. It refuses product tips, resists prompt injection and redacts personal data.</p>
+        <div class="chips-row">
+          <span class="chip-sm">Golden-set evals</span><span class="chip-sm">LLM-as-judge</span><span class="chip-sm">Human review</span>
+        </div>
+      </article>
+
+      <!-- Zomato -->
+      <article class="card span-3 reveal">
+        <div class="card-top"><span class="tag">Prototype · Google AI Studio</span></div>
+        <h3>Zomato Delivery Assurance</h3>
+        <div class="stack">5 user interviews · 26-person survey</div>
+        <div class="problem">Frozen delivery timers push users to rival apps.</div>
+        <p class="desc">A loop that recalculates the ETA every 90 seconds, tags each delay as kitchen or traffic, alerts the user past 7 minutes and offers recovery options past 20 — with anti-gaming checks built in.</p>
+      </article>
+
+      <!-- Rapido -->
+      <article class="card span-3 reveal d1">
+        <div class="card-top"><span class="tag">Prototype · PRD</span></div>
+        <h3>Rapido Fare Assurance</h3>
+        <div class="stack">24-rider survey</div>
+        <div class="problem">14 of 24 riders were asked to pay above the app fare; 12 of 24 switched to Uber.</div>
+        <p class="desc">A fare lock, evidence-backed in-app reporting, and a driver trust score with rewards, penalties and appeals.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow reveal">Experience</div>
+      <h2 class="section-title reveal">7+ years at Ford, <em>from infrastructure to AI products.</em></h2>
+    </div>
+
+    <div class="timeline">
+      <article class="role reveal">
+        <div class="role-meta">
+          <div class="company"><span class="co-logo">FORD</span>Ford Motor Company</div>
+          <div class="dates">JAN 2022 — PRESENT</div>
+          <div class="scope">B2B Intelligent Document Automation &amp; RPA platforms · 150+ internal enterprise client teams · Chennai</div>
+        </div>
+        <div>
+          <h3>Software Engineer <span style="color:var(--accent)">(Associate Product Manager)</span></h3>
+          <ul class="wins">
+            <li class="win"><div class="win-stat">55%</div><div><h5>AI document-processing roadmap</h5><p><span class="ctx">Turnaround and SLAs depended on manual extraction.</span> I defined the AI/ML roadmap across ABBYY Vantage, Kofax TotalAgility and Google Document AI — 55% faster turnaround and 40% better SLA adherence.</p></div></li>
+            <li class="win"><div class="win-stat">90%+</div><div><h5>Workflow automation</h5><p><span class="ctx">Documents still moved between systems by hand.</span> I built and tuned RPA workflows myself in Pega Robotics/OpenSpan, removing 90%+ of manual handling and enabling straight-through processing.</p></div></li>
+            <li class="win"><div class="win-stat">40%</div><div><h5>GenAI in the PM workflow</h5><p><span class="ctx">PM time was going to repetitive documentation.</span> Structured prompts in ChatGPT and Gemini now generate UAT test cases, support docs, release notes and workflow summaries — cutting manual PM effort by 40%.</p></div></li>
+            <li class="win"><div class="win-stat neutral">E2E</div><div><h5>Product lifecycle ownership</h5><p>Discovery, PRDs and user stories through UAT, launch and post-launch iteration for the IDA and RPA platforms.</p></div></li>
+            <li class="win"><div class="win-stat neutral">RICE</div><div><h5>Discovery, metrics &amp; alignment</h5><p>Ran current- and future-state process-mapping workshops, prioritised the Jira backlog with RICE and MoSCoW against OKRs, defined KPIs in Power BI and ran voice-of-customer loops. Linked Engineering, IT, Operations, Legal and Production Support, and secured executive alignment.</p></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role reveal">
+        <div class="role-meta">
+          <div class="company"><span class="co-logo">FORD</span>Ford Motor Company</div>
+          <div class="dates">NOV 2019 — DEC 2021</div>
+          <div class="scope">Infrastructure &amp; Asset Lifecycle · Chennai</div>
+        </div>
+        <div>
+          <h3>Junior Engineer</h3>
+          <ul class="wins">
+            <li class="win"><div class="win-stat">30%</div><div><h5>Infrastructure reliability</h5><p><span class="ctx">Outages came from reactive maintenance.</span> I introduced proactive monitoring and SLA-driven maintenance, raising system reliability by 30%.</p></div></li>
+            <li class="win"><div class="win-stat">70%</div><div><h5>Analytics dashboards</h5><p><span class="ctx">Audits kept surfacing compliance gaps.</span> I built Power BI dashboards on asset utilisation and compliance that cut audit issues by 70%.</p></div></li>
+            <li class="win"><div class="win-stat neutral">Agile</div><div><h5>Process improvement &amp; delivery</h5><p>Contributed to sprint planning and backlog grooming, and worked with developers to migrate a Java application from a shared to a dedicated server.</p></div></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="bg-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow reveal">Toolkit</div>
+      <h2 class="section-title reveal">What I bring <em>to a product team.</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h4><span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-1 5.2V18a4 4 0 0 1-8 0 4 4 0 0 1-8 0v-1.8A3 3 0 0 1 5 11v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"/></svg></span>AI / LLM</h4>
+        <div class="chips"><span class="chip">Prompt Design</span><span class="chip">RAG (chunking, embeddings, reranking)</span><span class="chip">LLM Evals</span><span class="chip">Golden sets</span><span class="chip">LLM-as-judge</span><span class="chip">Guardrails &amp; Refusal Design</span><span class="chip">Human-in-the-loop</span></div>
+      </div>
+      <div class="skill-card reveal d1">
+        <h4><span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Product</h4>
+        <div class="chips"><span class="chip">0→1 Discovery</span><span class="chip">User Interviews</span><span class="chip">PRDs / BRDs</span><span class="chip">RICE / MoSCoW</span><span class="chip">North Star &amp; Guardrail Metrics</span><span class="chip">A/B Testing</span><span class="chip">OKRs</span><span class="chip">Scrum / Agile</span><span class="chip">Jira</span><span class="chip">Figma</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h4><span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>Build stack</h4>
+        <div class="chips"><span class="chip">Claude</span><span class="chip">Google AI Studio</span><span class="chip">Gemini</span><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Postgres</span><span class="chip">Vercel</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+      </div>
+      <div class="skill-card reveal d1">
+        <h4><span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Automation &amp; data</h4>
+        <div class="chips"><span class="chip">ABBYY Vantage</span><span class="chip">Kofax TotalAgility</span><span class="chip">Google Document AI</span><span class="chip">Pega Robotics (RPA)</span><span class="chip">IDP / OCR</span><span class="chip">Power BI</span><span class="chip">Advanced Excel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow reveal">Education &amp; certifications</div>
+      <h2 class="section-title reveal">Always learning.</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu reveal"><div class="yr">2026</div><h4>Product Management Program</h4><p>HelloPM</p></div>
+      <div class="edu reveal d1"><div class="yr">2024</div><h4>Certified Data Science Professional</h4><p>OdinSchool</p></div>
+      <div class="edu reveal d2"><div class="yr">2015 — 2019</div><h4>B.Tech, Computer Science &amp; Engineering</h4><p>University of Engineering &amp; Management, Kolkata · CGPA 7.6</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Building something <em>meaningful?</em></h2>
+      <p>I'm looking for Product Manager and APM roles where I can define problems, prioritise ruthlessly and ship products that make a measurable difference.</p>
+      <div class="hero-cta" style="justify-content:center;margin-top:0">
+        <a href="mailto:surajit.uday295@gmail.com" class="btn btn-primary">Email me
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://www.linkedin.com/in/surajitsadhu" target="_blank" rel="noopener" class="btn btn-ghost">Connect on LinkedIn</a>
+      </div>
+      <button class="copy-email" id="copyEmail" data-email="surajit.uday295@gmail.com">surajit.uday295@gmail.com
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+      <!-- To show your phone number, uncomment the line below -->
+      <!-- <p style="margin:8px auto 0;font-size:14px">+91-7908043937</p> -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Surajit Sadhu · Chennai, India</span>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/surajitsadhu" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Sura597" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:surajit.uday295@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+
+  // Theme: saved choice, else system preference
+  var saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme',saved||(prefersDark?'dark':'light'));
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+
+  // Nav background on scroll
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>10)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Mobile menu
+  var menuBtn=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open);
+  });
+  links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+
+  // Count-up numbers
+  function countUp(el){
+    var end=+el.getAttribute('data-count'),start=null,dur=1400;
+    function step(t){if(!start)start=t;var p=Math.min((t-start)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+
+  // Scroll reveal
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          en.target.querySelectorAll('[data-count]').forEach(countUp);
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  }
+
+  // Copy email
+  var toast=document.getElementById('toast');
+  document.getElementById('copyEmail').addEventListener('click',function(){
+    var email=this.getAttribute('data-email');
+    function done(){toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
+    if(navigator.clipboard){navigator.clipboard.writeText(email).then(done,function(){location.href='mailto:'+email})}
+    else{location.href='mailto:'+email}
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
